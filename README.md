@@ -3,13 +3,11 @@
 Native PS Vita port of *Serial Experiments Lain* (PlayStation, 1998).
 The game runs locally in C, using GXM for rendering.
 
-Version 0.45 is a work in progress. Original game discs, extracted game media and translations are not included.
-The LiveArea artwork was supplied by the maintainer.
 
 ## Installation
 
 1. Install the VPK on a homebrew-enabled Vita with VitaShell.
-2. Prepare data from your own game discs. See [the import guide](docs/IMPORT.md).
+2. Prepare data from your own game discs. See [the import guide](IMPORT.md).
 3. Copy the generated files to `ux0:data/lvportlab/`.
 4. Launch Private Site Archive.
 
@@ -66,7 +64,6 @@ Output: `build/LVPrivateSite.vpk`. The separate `build/LVPortLab.vpk`
 - `vendor/`: third-party libraries.
 - `docs/`: import instructions and development notes.
 
-See [development notes](docs/README.md) for details.
 
 ## Status
 
