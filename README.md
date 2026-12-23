@@ -1,22 +1,94 @@
 # Lain to Vita
 
-Unofficial native PS Vita homebrew port of *Serial Experiments Lain* (PlayStation, 1998). Version **0.45** is a development preview.
+Native PS Vita port of *Serial Experiments Lain* (PlayStation, 1998).
+The game runs locally in C, using GXM for rendering.
 
-## Download
+Version 0.45 is a work in progress. Original game discs, extracted game media and translations are not included.
+The LiveArea artwork was supplied by the maintainer.
 
-[Release v0.45](https://github.com/VirtuaInsanity/lain-to-vita/releases/tag/v0.45) contains the installable VPK and the complete corresponding C source, local import tools, build instructions, tests and notices in `Lain-Vita-0.45-Source.zip`.
+## Installation
 
-The VPK is an application only. It does not include the original game, recordings, disc images or translated subtitles. Use your own lawfully acquired game data; the detailed English README inside the source archive explains local import and installation. Copy the prepared data to `ux0:data/lvportlab/` and install the VPK using an already homebrew-capable Vita. Existing data and saves need not be recopied when updating.
+1. Install the VPK on a homebrew-enabled Vita with VitaShell.
+2. Prepare data from your own game discs. See [the import guide](docs/IMPORT.md).
+3. Copy the generated files to `ux0:data/lvportlab/`.
+4. Launch Private Site Archive.
 
-## Features
+The minimum data layout is:
 
-- Native Site A/B navigation, unlock progression and persistent saves.
-- GPU-accelerated rendering, local audio/video and special scenes.
-- Front touch navigation, Jump to Floor button, L+R manual free-look.
-- English/Russian subtitle support with separately authorized local subtitle data.
+```text
+ux0:data/lvportlab/
+    site.bin
+    nodes/
+    special/
+    sfx/
+    subtitles.lvs  (optional)
+    save/          (created by the game)
+```
 
-75 host tests passed, one optional test skipped; Vita ARM compilation and relocation checks passed. The exact 0.45 binary still needs physical-console verification.
+The application title ID is `LVPRT0030`. Updates to the VPK don't require
+re-importing the data. Keep the existing save directory.
 
-## Credits and licensing
+## Controls
 
-Original port contributions are MIT-licensed. Acknowledgements to [ad044 and the lainTSX contributors](https://github.com/ad044/lainTSX), [laingame.net](https://laingame.net/), [Y0oshi's PS1 research](https://github.com/Y0oshi/lain-psx-decompiled), and the VitaSDK, libvita2d and open-shacccg developers. See [license scope](LICENSE-SCOPE.md) and [third-party notices](THIRD_PARTY_NOTICES.md). Third-party code and original game materials retain their respective rights; no blanket MIT grant is made for them. This is an unofficial fan project.
+| Input | Action |
+| --- | --- |
+| D-pad | Navigate nodes and floors |
+| Circle | Select / open |
+| Front touch | Select; double-tap to open |
+| L or R | Shoulder navigation on release |
+| L+R and right stick | Look around (left stick and D-pad also work) |
+| Release L or R | Return camera to center |
+| Jump to Floor (bottom right) or Start+L | Choose a floor |
+| Select+Square | Toggle performance display |
+
+Some screens have their own controls. English and Russian subtitles are
+available when the corresponding local subtitle data is installed.
+
+## Build
+
+Requirements: VitaSDK, a host C compiler, Python 3.10+, and FFmpeg.
+The application can be built without game assets.
+
+```sh
+make test
+VITASDK=/path/to/vitasdk make vita
+python3 tests/verify_package.py
+```
+
+Output: `build/LVPrivateSite.vpk`. The separate `build/LVPortLab.vpk`
+(`LVLAB0030`) contains test content and is not the game.
+
+## Project layout
+
+- `src/`: game runtime, renderer, audio, input and save handling.
+- `tools/`: local asset import and conversion utilities.
+- `tests/`: host tests and Vita package checks.
+- `vendor/`: third-party libraries.
+- `docs/`: import instructions and development notes.
+
+See [development notes](docs/README.md) for details.
+
+## Status
+
+Navigation, local media playback, unlock progression, saves and native
+special scenes are implemented. The host suite and Vita package checks pass.
+This version still needs testing on physical hardware; matching PS1 graphics
+and audio exactly is not guaranteed.
+
+For bug reports, include the build number, screen, steps to reproduce and
+the performance display if relevant. See [0.45 release notes](RELEASE_NOTES.md).
+
+## Credits
+
+- Original game: its respective creators and rights holders.
+- [lainTSX](https://github.com/ad044/lainTSX) by ad044 and contributors:
+  web implementation and reference.
+- [lain-psx-decompiled](https://github.com/Y0oshi/lain-psx-decompiled) by
+  Y0oshi and contributors: original behavior research.
+- [3d.laingame.net](https://3d.laingame.net/) and
+  [lainvtt](https://github.com/laingame-net/lainvtt): translation teams.
+- libvita2d, open-shacccg, dr_flac and DejaVu fonts.
+
+The port's original contributions are under the [MIT license](LICENSE).
+Adapted upstream material and libraries retain their own terms; see
+[license scope](LICENSE-SCOPE.md) and [notices](THIRD_PARTY_NOTICES.md).
