@@ -1,0 +1,6 @@
+{"nodes":[
+  {"id":"sleeper","floor":1,"slot":0,"duration_ms":8000,"requires":"-","kind":"Memo","title":"Sleeper Relay","subtitles":{"en":"relay.en.vtt","ru":"relay.ru.vtt"}},
+  {"id":"clock","floor":1,"slot":2,"duration_ms":8000,"requires":"-","kind":"Memo","title":"Borrowed Clock","subtitles":{"en":"clock.en.vtt","ru":"clock.ru.vtt"}},
+  {"id":"window","floor":2,"slot":1,"duration_ms":8000,"requires":"sleeper","kind":"Memo","title":"Window Record","subtitles":{"en":"window.en.vtt","ru":"window.ru.vtt"}},
+  {"id":"echo","floor":3,"slot":5,"duration_ms":8000,"requires":"window","kind":"Memo","title":"Last Echo","subtitles":{"en":"echo.en.vtt","ru":"echo.ru.vtt"}}
+]}

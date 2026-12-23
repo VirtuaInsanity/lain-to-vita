@@ -1,0 +1,21 @@
+LVCONTENT1
+N	sleeper	1	0	8000	-	Memo	Sleeper Relay
+N	clock	1	2	8000	-	Memo	Borrowed Clock
+N	window	2	1	8000	sleeper	Memo	Window Record
+N	echo	3	5	8000	window	Memo	Last Echo
+C	sleeper	en	0	3500	Nothing should be moving down here.
+C	sleeper	en	4000	7800	Then why does the relay click twice?
+C	sleeper	ru	0	3500	Здесь внизу ничто не должно двигаться.
+C	sleeper	ru	4000	7800	Тогда почему реле щёлкает дважды?
+C	clock	en	0	3500	The clock in the lift runs fast.
+C	clock	en	4000	7800	I take the stairs to keep my time.
+C	clock	ru	0	3500	Часы в лифте спешат.
+C	clock	ru	4000	7800	Я хожу по лестнице, чтобы не терять время.
+C	window	en	0	3500	The painted window has no view.
+C	window	en	4000	7800	At night the paint is warm.
+C	window	ru	0	3500	За нарисованным окном ничего нет.
+C	window	ru	4000	7800	Ночью краска становится тёплой.
+C	echo	en	0	3500	Someone left a key in the lock.
+C	echo	en	4000	7800	The lock is on the wrong side.
+C	echo	ru	0	3500	Кто-то оставил ключ в замке.
+C	echo	ru	4000	7800	Замок находится не с той стороны.
