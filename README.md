@@ -84,6 +84,13 @@ the performance display if relevant. See [0.45 release notes](RELEASE_NOTES.md).
   Y0oshi and contributors: original behavior research.
 - [3d.laingame.net](https://3d.laingame.net/) and
   [lainvtt](https://github.com/laingame-net/lainvtt): translation teams.
+  French localization: DarcoldDestolle, Gigoteur, Pierre Missègue,
+  atomheartother.
+  Spanish localization: eternofímero, ElZy1ncc, Yamete, W0nder0ofE, Argentino,
+  joaquin_masimelli, rAleksandrrr_43, halosesparta, PiWter, Cyberpunker00,
+  AndriaSarif, alfonso.castillo227, bbbaaalllsss, zodismegalame, loki123p,
+  diechie, agiosilysion, ljarcosroman.
+  Subtitle works remain credited to their authors; they are not part of the port's license.
 - libvita2d, open-shacccg, dr_flac and DejaVu fonts.
 
 The port's original contributions are under the [MIT license](LICENSE).
